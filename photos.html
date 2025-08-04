@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photos - Otília Štefančinová</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Lora&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">My World</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="hobbies.html">My Life</a></li>
+        <li><a href="photos.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    </nav>
+  </header>
+
+  <section class="photos-hero">
+    <div class="home-content">
+      <h1>Captured Moments</h1>
+      <p class="subtitle">A glimpse into my work and personal world — through photos and videos.</p>
+    </div>
+  </section>
+
+
+  <section class="portfolio-section">
+    <h2 class="section-title">Something from work</h2>
+    <div class="media-split">
+      <div class="media-left">
+        <img src="work1photo.jpg" alt="Work photo">
+      </div>
+      <div class="media-right">
+        <video controls src="workVideo1.mp4"></video>
+        <video controls src="workVideo2.mp4"></video>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="portfolio-section">
+    <h2 class="section-title">Something from my life</h2>
+    <div class="media-masonry">
+      <img src="personalphoto2.jpg" alt="Vertical photo 1" class="vertical">
+      <img src="personalphoto3.jpg" alt="Vertical photo 2" class="vertical">
+      <img src="personalphoto5.jpg" alt="Vertical photo 3" class="vertical">
+      <img src="personalphoto7.jpg" alt="Vertical photo 4" class="vertical">
+      <img src="personalphoto1.jpg" alt="Horizontal photo 1" class="horizontal">
+      <img src="personalphoto4.jpg" alt="Horizontal photo 2" class="horizontal">
+      <img src="personalphoto6.jpg" alt="Horizontal photo 3" class="horizontal">
+      <img src="personalphoto10.jpg" alt="Horizontal photo 4" class="horizontal">
+      <img src="personalphoto9.jpg" alt="Vertical photo 5" class="vertical">
+      <img src="personalphoto11.jpg" alt="Vertical photo 6" class="vertical">
+      <img src="personalphoto12.jpg" alt="Vertical photo 7" class="vertical">
+      <video src="personalvideo1.mp4" controls class="video"></video>
+    </div>
+  </section>
+
+
+  <!-- Contact -->
+  <section class="contact-section">
+    <a href="contact.html" class="contact-button">Contact Me ✉️</a>
+  </section>
+
+  <!-- Lightbox overlay -->
+  <div id="lightbox" class="lightbox hidden">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" />
+    <video id="lightbox-video" controls></video>
+  </div>
+
+
+  <script src="scrypt.js"></script>
+</body>
+
+</html>

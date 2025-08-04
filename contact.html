@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - Otília Štefančinová</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Lora&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">My World</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="hobbies.html">My Life</a></li>
+        <li><a href="photos.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    </nav>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-form-section">
+    <h1>Contact Me</h1>
+    <p>If you’d like to connect, ask a question, or collaborate — feel free to send me a message.</p>
+
+    <form class="contact-form" onsubmit="return openGmail(event)">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="text" id="subject" placeholder="Subject" required />
+      <textarea id="message" placeholder="Your Message" rows="6" required></textarea>
+      <button type="submit">Send via Gmail</button>
+    </form>
+  </section>
+
+  <script>
+    function openGmail(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=otilia.stefancinova@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent("Message from: " + name + "\\n\\n" + message)}`;
+
+      window.open(gmailUrl, '_blank');
+      return false;
+    }
+
+    // mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+</body>
+
+</html>

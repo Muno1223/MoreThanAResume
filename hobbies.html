@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hobbies - Otília Štefančinová</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Lora&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">My World</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="hobbies.html">My Life</a></li>
+        <li><a href="photos.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    </nav>
+  </header>
+
+  <section class="hobbies-hero">
+    <div class="home-content">
+      <h1>My Hobbies & Personal Life</h1>
+      <p class="subtitle">Movement, balance, and curiosity are what energize me outside of work.</p>
+    </div>
+  </section>
+
+  <section class="portfolio-section">
+    <h2 class="section-title">What Moves Me</h2>
+    <div class="experience-cards">
+
+      <div class="experience-card">
+        <img src="aktivnyLifestyle.jpg" alt="Active lifestyle" class="card-image" />
+        <div class="card-content">
+          <h3>Active Lifestyle</h3>
+          <p>I thrive on movement. Running in the early mornings, hiking in the mountains, cycling through nature...</p>
+        </div>
+      </div>
+
+
+      <div class="experience-card">
+        <img src="Familia.JPEG" alt="Family" class="card-image" />
+        <div class="card-content">
+          <h3>Family & Balance</h3>
+          <p>Spending time with family reminds me what matters most. Whether it’s a shared trip, a meal together, or
+            simple laughter at home — these are the anchors that keep me grounded. For me, balance isn’t just an idea —
+            it’s a lifestyle choice.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="explorejsn.JPEG" alt="Exploration" class="card-image" />
+        <div class="card-content">
+          <h3>Love for Exploration</h3>
+          <p>I’m passionate about discovering new places and cultures. Planning trips brings me joy, and each
+            destination adds a new layer to how I understand the world. My curiosity drives me forward, both
+            professionally and personally.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="healthy.jpg" alt="Health" class="card-image" />
+        <div class="card-content">
+          <h3>Health & Personal Growth</h3>
+          <p>Living healthy isn’t just about exercise. It’s about mindset. I practice mindfulness, healthy eating, and
+            continuous learning — currently expanding my knowledge in AI and improving my English to stay future-ready
+            and fulfilled.</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <img src="friends.jpg" alt="Friends" class="card-image" />
+        <div class="card-content">
+          <h3>Friendship & Connection</h3>
+          <p>I deeply value my friends — they are my second family, my support, and my source of joy. Whether we’re
+            sharing moments over coffee or going on spontaneous adventures, their presence enriches my life and reminds
+            me of the beauty of genuine connection.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <a href="contact.html" class="contact-button">Let’s Connect ✉️</a>
+  </section>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+</body>
+
+</html>

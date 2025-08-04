@@ -1,0 +1,997 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #fdfdfd;
+  color: #222;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #222;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-links li a {
+  display: inline-block;
+  text-decoration: none;
+  color: #333;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.nav-links li a:hover {
+  background-color: #eaeaea;
+  color: #000;
+  transform: scale(1.1);
+}
+
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #222;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background-color: #fff;
+    position: absolute;
+    top: 60px;
+    right: 2rem;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Home Section */
+.home-section {
+  height: 400px;
+  background-image: url('mountains.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  color: #fff;
+}
+
+.home-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.home-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.home-content .subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #ddd;
+}
+
+.aboutme-title {
+  background-color: #fff;
+  padding: 4rem 2rem 2rem;
+  text-align: center;
+}
+
+.aboutme-title h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #222;
+}
+
+
+.aboutme-paragraph {
+  max-width: 800px;
+  margin: 1.5rem auto 2rem;
+  font-size: 1.15rem;
+  color: #444;
+  line-height: 1.6;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.aboutme-section {
+  background-color: #fff;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.aboutme-section h2 {
+  font-family: 'Lora', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.aboutme-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.aboutme-photo {
+  width: 280px;
+  height: 350px; /* Set desired height */
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.aboutme-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top; /* try also: center center or right top */
+  transform: scale(1.3); /* Zoom in */
+}
+
+.aboutme-text {
+  flex: 1;
+  min-width: 280px;
+  max-width: 600px;
+  background-color: #f8f8f8;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #c4c4c4; /* vertical line */
+}
+
+
+.aboutme-text p {
+  font-size: 1.15rem;
+  color: #444;
+  line-height: 1.6;
+  margin: 0; /* prevent outside spacing issues */
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+.aboutme-learnmore {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.aboutme-learnmore a {
+  display: inline-block;
+  padding: 0.7rem 1.8rem;
+  background-color: #222;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.aboutme-learnmore a:hover {
+  background-color: #444;
+  transform: scale(1.05);
+}
+
+.quote-section {
+  background-image: url(uptaded.jpg); /* Replace with actual filename */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 6rem 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.quote-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid #ccc;
+  position: relative;
+  z-index: 2;
+}
+
+
+
+.quote-text {
+  font-family: 'Lora', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: #555;
+  line-height: 1.6;
+}
+
+.personallife-section {
+  background-color: #fff;
+  padding: 4rem 2rem 6rem;
+  text-align: center;
+}
+
+
+.aboutme-section-title {
+  font-family: 'Lora', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 2rem;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.contact-section {
+  text-align: center;
+  padding: 5rem 1rem 6rem;
+  background-color: #fafafa;
+}
+
+.contact-button {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  background: linear-gradient(135deg, #222, #444);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.contact-button:hover {
+  transform: scale(1.07);
+  background: linear-gradient(135deg, #333, #555);
+}
+
+
+.photos-preview-section {
+  padding: 5rem 2rem;
+  background-color: #f0f4f8; /* ✅ light soft background to differentiate */
+  text-align: center;
+}
+
+
+.section-heading {
+  font-size: 2.5rem;
+  font-family: 'Lora', serif;
+  color: #222;
+  margin-bottom: 2.5rem;
+}
+
+.photo-collage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+}
+
+.photo-collage img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.photo-collage img:hover {
+  transform: scale(1.03);
+}
+
+.see-more-button a {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, #333, #555);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s, transform 0.2s;
+}
+
+.see-more-button a:hover {
+  background: linear-gradient(135deg, #222, #444);
+  transform: scale(1.06);
+}
+
+.portfolio-header {
+  padding: 5rem 2rem 5rem;
+  text-align: center;
+  background-color: #f8f9fa;
+}
+
+.portfolio-header h1 {
+  font-size: 3rem;
+  font-family: 'Lora', serif;
+  margin-bottom: 1rem;
+}
+
+.portfolio-section {
+  padding: 4rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.experience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.experience img {
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.experience .text {
+  flex: 1;
+}
+
+.skills-list {
+  list-style-type: disc;
+  padding-left: 2rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.contact-section {
+  padding: 4rem 2rem;
+  background-color: #f2f2f2;
+  text-align: center;
+}
+
+.contact-button {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  background: linear-gradient(135deg, #222, #444);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-origin: center;
+}
+
+.contact-button:hover {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #333, #555);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+.no-shadow-img {
+  box-shadow: none !important;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .experience {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .experience img {
+    width: 80%;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  .experience .text {
+    padding: 0;
+  }
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  font-family: 'Lora', serif;
+  margin-bottom: 2rem;
+  color: #222;
+  border-bottom: 3px solid #ddd;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.experience-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.experience-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-5px);
+}
+
+.experience-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.7rem;
+  color: #222;
+}
+
+.card-content p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* --- Portfolio Enhancements --- */
+
+.portfolio-header {
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #ddd;
+}
+
+.portfolio-header h1 {
+  font-size: 3rem;
+  font-family: 'Lora', serif;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+.portfolio-header p {
+  font-size: 1.2rem;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.experience-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.experience-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+/* .experience-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  object-position: center;
+  padding: 1rem;
+  background-color: #efefef;
+} */
+
+.experience-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  padding: 0;
+  background-color: transparent;
+}
+
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #222;
+}
+
+.card-content p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+/* Section Styling */
+.section-title {
+  font-size: 2rem;
+  font-family: 'Lora', serif;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #222;
+  border-bottom: 2px solid #eee;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+/* Skills List */
+.skills-list {
+  list-style-type: disc;
+  padding-left: 2rem;
+  font-size: 1.1rem;
+  color: #444;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 0 auto 3rem;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+  .card-content p {
+    font-size: 0.95rem;
+  }
+
+  .experience-card img {
+    height: 160px;
+  }
+
+  .portfolio-header h1 {
+    font-size: 2.2rem;
+  }
+}
+
+.experience-group-nestle {
+  margin-bottom: 2rem;
+}
+
+.experience-logo {
+  display: block;
+  margin: 0 auto 2rem;
+  max-width: 160px;
+  filter: grayscale(100%);
+  opacity: 0.7;
+}
+
+.experience-group-other {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.full-width-card {
+  max-width: 900px;
+  margin: 0 auto;
+  margin-top: 1.5rem;
+}
+
+.contact-form-section {
+  padding: 4rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-form-section h1 {
+  font-size: 2.5rem;
+  font-family: 'Lora', serif;
+  margin-bottom: 1rem;
+}
+
+.contact-form-section p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 2.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  resize: vertical;
+  background-color: #fff;
+}
+
+.contact-form button {
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #222, #444);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(135deg, #333, #555);
+  transform: scale(1.03);
+}
+
+.contact-form-section {
+  padding: 4rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-form-section h1 {
+  font-size: 2.5rem;
+  font-family: 'Lora', serif;
+  margin-bottom: 1rem;
+}
+
+.contact-form-section p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 2.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  resize: vertical;
+  background-color: #fff;
+}
+
+.contact-form button {
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #222, #444);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(135deg, #333, #555);
+  transform: scale(1.03);
+}
+
+.hobbies-hero {
+  height: 320px;
+  background-image: url('hobbiesHeader.jpg'); /* Nahraď názvom svojho obrázku */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hobbies-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); /* tmavý overlay */
+  z-index: 1;
+}
+
+.hobbies-hero .home-content {
+  position: relative;
+  z-index: 2;
+}
+
+.card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.media-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.media-gallery img,
+.media-gallery video {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  aspect-ratio: auto; /* allow natural aspect */
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.media-gallery img:hover,
+.media-gallery video:hover {
+  transform: scale(1.03);
+}
+
+.media-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.media-left img {
+  width: 280px;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.media-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.media-right video {
+  width: 300px;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+  .media-split {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .media-right video {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .media-left img {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+.media-masonry {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.media-masonry img,
+.media-masonry video {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.media-masonry img:hover,
+.media-masonry video:hover {
+  transform: scale(1.03);
+}
+
+/* Aspect awareness */
+.media-masonry .vertical {
+  aspect-ratio: 3/4;
+}
+
+.media-masonry .horizontal {
+  aspect-ratio: 4/3;
+}
+
+.media-masonry .video {
+  aspect-ratio: 9/16; /* vertical video */
+  max-height: 400px;
+}
+
+/* Mobile stacking */
+@media (max-width: 768px) {
+  .media-masonry {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+/* Lightbox base */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.lightbox img,
+.lightbox video {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  display: none;
+}
+
+.lightbox.showing-img #lightbox-img,
+.lightbox.showing-video #lightbox-video {
+  display: block;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2.5rem;
+  color: white;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.photos-hero {
+  height: 320px;
+  background-image: url('photosheather.jpg'); /* 👈 replace with your actual image name */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.photos-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); /* subtle dark overlay */
+  z-index: 1;
+}
+
+.photos-hero .home-content {
+  position: relative;
+  z-index: 2;
+}
+
+.photos-hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.photos-hero .subtitle {
+  font-size: 1.2rem;
+  color: #eee;
+}
